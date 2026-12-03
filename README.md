@@ -9,6 +9,24 @@
 
 > *English:* Git Arbor is a native macOS GitHub client for beginners, fully in Brazilian Portuguese, with visual explanations on every screen. MIT licensed.
 
+## Baixar para macOS
+
+### [⬇ Baixar a versão mais recente](https://github.com/Wecamilo/GitArbor/releases/latest)
+
+Na página da versão, baixe o arquivo `GitArbor-x.y.z.zip`, abra o zip e arraste o **Git Arbor** para **Aplicativos**. Requer **macOS 15 (Sequoia) ou mais novo**. Veja as [instruções para a primeira abertura](#instalar).
+
+## Conheça a interface
+
+Recortes de telas reais do aplicativo mostrando apenas arquivos do próprio repositório público Git Arbor, sem dados da conta ou de outros projetos.
+
+**Arquivos do projeto** — explore as pastas e os arquivos pela interface em português.
+
+![Tela de arquivos do repositório público Git Arbor, com navegação por pastas e recursos em português](docs/images/arquivos.png)
+
+**Leitura de código** — abra um arquivo para explorar seu conteúdo sem sair do aplicativo.
+
+![Arquivo Package.swift do projeto público Git Arbor aberto no aplicativo, com numeração de linhas](docs/images/codigo.png)
+
 ## O que tem
 
 - **Entrada com Touch ID** (ou senha do Mac), com visual próprio: anel de “commits” em volta da digital.
@@ -23,7 +41,7 @@
 
 **Requisitos:** macOS 15 (Sequoia) ou mais novo. O [GitHub CLI](https://cli.github.com) (`gh`) é opcional.
 
-1. Baixe o `GitArbor-x.y.z.zip` da [versão mais recente](../../releases/latest).
+1. Baixe o `GitArbor-x.y.z.zip` da [versão mais recente](https://github.com/Wecamilo/GitArbor/releases/latest).
 2. Abra o zip e arraste o **Git Arbor** para a pasta **Aplicativos**.
 3. Na primeira vez, o macOS avisa que não pode verificar o desenvolvedor (o app ainda não tem assinatura paga da Apple). Para liberar:
    - abra **Ajustes do Sistema → Privacidade e Segurança**, desça até o aviso do Git Arbor e clique em **Abrir Mesmo Assim**; **ou**
@@ -40,8 +58,8 @@ O Git Arbor usa a conta do GitHub CLI (`gh`) já conectada no Mac **ou** uma cha
 Precisa das Command Line Tools ou do Xcode com **Swift 6.2** ou mais novo.
 
 ```bash
-git clone <endereço deste repositório>
-cd Git-Arbor
+git clone https://github.com/Wecamilo/GitArbor.git
+cd GitArbor
 ./build_app.sh        # testa, empacota, assina com um certificado local e instala em ~/Applications
 ```
 
