@@ -17,7 +17,11 @@ Na página da versão, baixe o arquivo `GitArbor-x.y.z.zip`, abra o zip e arrast
 
 ## Conheça a interface
 
-Recortes de telas reais do aplicativo mostrando apenas arquivos do próprio repositório público Git Arbor, sem dados da conta ou de outros projetos.
+Recortes de telas reais do aplicativo mostrando o próprio repositório público Git Arbor, sem identificação da conta ou dados de outros projetos.
+
+**Alcance em gráficos** — acompanhe visitas, clones e downloads do projeto ao longo do tempo.
+
+![Visão geral do Git Arbor com cartões de resumo e gráfico de visitas e clones do próprio projeto](docs/images/alcance.png)
 
 **Arquivos do projeto** — explore as pastas e os arquivos pela interface em português.
 
