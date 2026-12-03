@@ -15,6 +15,10 @@
 
 Na página da versão, baixe o arquivo `GitArbor-x.y.z.zip`, abra o zip e arraste o **Git Arbor** para **Aplicativos**. Requer **macOS 15 (Sequoia) ou mais novo**. Veja as [instruções para a primeira abertura](#instalar).
 
+> **Primeira abertura:** o download ainda não tem assinatura Developer ID nem autenticação pela Apple (notarização). O macOS pode bloquear a abertura; siga o [passo a passo para liberar este aplicativo](#primeira-abertura). Quem baixa o zip não precisa criar um certificado nem assinar o app manualmente.
+>
+> **Compatibilidade do download:** o zip da versão 1.0.0 contém um executável para **Apple Silicon (M1 ou posterior)**. Ele não funciona em Macs Intel; esses Macs precisam de uma compilação compatível.
+
 ## Conheça a interface
 
 Recortes de telas reais do aplicativo mostrando o próprio repositório público Git Arbor, sem identificação da conta ou dados de outros projetos.
@@ -47,9 +51,31 @@ Recortes de telas reais do aplicativo mostrando o próprio repositório público
 
 1. Baixe o `GitArbor-x.y.z.zip` da [versão mais recente](https://github.com/Wecamilo/GitArbor/releases/latest).
 2. Abra o zip e arraste o **Git Arbor** para a pasta **Aplicativos**.
-3. Na primeira vez, o macOS avisa que não pode verificar o desenvolvedor (o app ainda não tem assinatura paga da Apple). Para liberar:
-   - abra **Ajustes do Sistema → Privacidade e Segurança**, desça até o aviso do Git Arbor e clique em **Abrir Mesmo Assim**; **ou**
-   - no Terminal: `xattr -dr com.apple.quarantine "/Applications/Git Arbor.app"`
+3. Tente abrir o **Git Arbor**. Se o macOS bloquear a abertura, siga as instruções abaixo.
+
+### Primeira abertura
+
+O pacote para download já recebe uma assinatura **ad hoc**, mas ainda não possui assinatura **Developer ID** nem autenticação pela Apple (notarização). Essa assinatura não identifica um desenvolvedor reconhecido pela Apple e não evita o bloqueio do Gatekeeper na primeira abertura.
+
+Se você baixou o aplicativo da [página oficial de versões deste repositório](https://github.com/Wecamilo/GitArbor/releases) e confia nessa origem:
+
+1. Tente abrir o **Git Arbor** uma vez, para que o aviso seja registrado pelo macOS.
+2. Abra **Ajustes do Sistema → Privacidade e Segurança**.
+3. Na seção **Segurança**, localize o aviso sobre o Git Arbor e clique em **Abrir Mesmo Assim**.
+4. Confirme com a senha do Mac ou Touch ID, se solicitado, e clique em **Abrir**.
+
+Esse é o [procedimento recomendado pela Apple para apps de desenvolvedores não identificados](https://support.apple.com/pt-br/102445). O botão pode ficar disponível por cerca de uma hora após a tentativa de abertura. Depois da autorização, normalmente basta abrir o app como os demais aplicativos.
+
+**Alternativa pelo Terminal:** se o bloqueio for a quarentena do download, os comandos abaixo removem esse atributo **apenas do Git Arbor** e tentam abri-lo. Eles não assinam o app nem corrigem um pacote corrompido ou incompatível. Use-os somente para o download oficial em que você confia:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Git Arbor.app"
+open "/Applications/Git Arbor.app"
+```
+
+Os comandos pressupõem que você colocou o app em **Aplicativos** (`/Applications`). Se ele estiver em outra pasta, ajuste o caminho.
+
+**Se ainda não abrir:** confirme o macOS 15 ou posterior e a compatibilidade do processador. O zip da versão 1.0.0 é somente para Apple Silicon. Se o aviso indicar dano ou malware, não presuma que é apenas falta de assinatura: baixe novamente da página oficial e [relate o erro](https://github.com/Wecamilo/GitArbor/issues/new/choose), informando a mensagem exata, a versão do macOS e o modelo do Mac, sem incluir dados pessoais.
 
 Prefere não confiar num binário? Compile você mesmo (veja abaixo): é um comando só.
 
@@ -76,6 +102,8 @@ swift Scripts/make_icon.swift /tmp/AppIcon.iconset && iconutil -c icns /tmp/AppI
 ```
 
 O `build_app.sh` cria, só no seu Mac, um certificado de assinatura próprio (em `~/Library/Application Support/Git Arbor/Signing`). Assim o app Chaves continua liberando a chave do GitHub depois de cada atualização, sem perguntar de novo.
+
+Essa assinatura local é criada automaticamente para quem **compila a partir do código**. Ela não substitui a assinatura Developer ID e a notarização para distribuição, nem exige que quem instala o zip gere um certificado.
 
 ## Estrutura
 
