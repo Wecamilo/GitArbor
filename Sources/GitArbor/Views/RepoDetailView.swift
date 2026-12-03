@@ -112,6 +112,7 @@ struct RepoDetailView: View {
             .padding(28)
         }
         .navigationTitle(current.name)
+        .toolbar { MainToolbar(model: model) }
         .animation(.easeInOut(duration: 0.18), value: tab)
     }
 

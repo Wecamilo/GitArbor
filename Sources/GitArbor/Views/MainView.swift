@@ -24,13 +24,19 @@ struct MainView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color(nsColor: .windowBackgroundColor))
             // Presa à coluna do conteúdo, a barra põe os botões no canto direito.
-            .toolbar { toolbarButtons }
+            .toolbar { MainToolbar(model: model) }
         }
         // Barra um tom abaixo do fundo das telas, para parecer parte da janela.
         .toolbarBackground(Theme.toolbar, for: .windowToolbar)
     }
+}
 
-    @ToolbarContentBuilder private var toolbarButtons: some ToolbarContent {
+/// Botões do canto direito da barra: buscar, atualizar, abrir no navegador e bloquear.
+/// Uma tela empilhada (como a de um repositório) não herda a barra da coluna e precisa declará-la de novo.
+struct MainToolbar: ToolbarContent {
+    let model: AppModel
+
+    var body: some ToolbarContent {
         if #available(macOS 26, *) {
             ToolbarSpacer(.flexible)
         }
