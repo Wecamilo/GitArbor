@@ -17,7 +17,7 @@ Na página da versão, baixe o arquivo `GitArbor-x.y.z.zip`, abra o zip e arrast
 
 > **Primeira abertura:** o download ainda não tem assinatura Developer ID nem autenticação pela Apple (notarização). O macOS pode bloquear a abertura; siga o [passo a passo para liberar este aplicativo](#primeira-abertura). Quem baixa o zip não precisa criar um certificado nem assinar o app manualmente.
 >
-> **Compatibilidade do download:** o zip da versão 1.0.0 contém um executável para **Apple Silicon (M1 ou posterior)**. Ele não funciona em Macs Intel; esses Macs precisam de uma compilação compatível.
+> **Compatibilidade do download:** o zip publicado contém um executável para **Apple Silicon (M1 ou posterior)**. Ele não funciona em Macs Intel; esses Macs precisam de uma compilação compatível.
 
 ## Conheça a interface
 
@@ -75,7 +75,7 @@ open "/Applications/Git Arbor.app"
 
 Os comandos pressupõem que você colocou o app em **Aplicativos** (`/Applications`). Se ele estiver em outra pasta, ajuste o caminho.
 
-**Se ainda não abrir:** confirme o macOS 15 ou posterior e a compatibilidade do processador. O zip da versão 1.0.0 é somente para Apple Silicon. Se o aviso indicar dano ou malware, não presuma que é apenas falta de assinatura: baixe novamente da página oficial e [relate o erro](https://github.com/Wecamilo/GitArbor/issues/new/choose), informando a mensagem exata, a versão do macOS e o modelo do Mac, sem incluir dados pessoais.
+**Se ainda não abrir:** confirme o macOS 15 ou posterior e a compatibilidade do processador. O zip publicado é somente para Apple Silicon. Se o aviso indicar dano ou malware, não presuma que é apenas falta de assinatura: baixe novamente da página oficial e [relate o erro](https://github.com/Wecamilo/GitArbor/issues/new/choose), informando a mensagem exata, a versão do macOS e o modelo do Mac, sem incluir dados pessoais.
 
 Prefere não confiar num binário? Compile você mesmo (veja abaixo): é um comando só.
 
